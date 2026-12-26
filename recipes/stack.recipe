@@ -1,0 +1,8 @@
+recipe: stack
+
+language: PHP
+framework: Laravel
+database: MySQL
+libraries:
+  - Laravel Sanctum for API tokens
+runtime: Docker Compose

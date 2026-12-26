@@ -1,0 +1,27 @@
+# Secrets and API keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies
+vendor/
+node_modules/
+.venv/
+
+# Caches and logs
+__pycache__/
+.pytest_cache/
+.phpunit.result.cache
+*.log
+!results/**/*.log
+
+# Local databases
+*.sqlite
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

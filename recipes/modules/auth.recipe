@@ -1,0 +1,13 @@
+recipe: auth
+uses: api.auth
+
+features:
+  - a visitor can register with name, email and password
+  - a user can log in and receives an access token
+  - a logged-in user can see their own profile
+  - a logged-in user can log out, which makes the token invalid
+
+rules:
+  - an email belongs to only one user
+  - a password has at least 8 characters and is stored hashed
+  - after 5 failed logins for one email, block further attempts for 15 minutes
