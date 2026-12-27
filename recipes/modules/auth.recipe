@@ -10,4 +10,5 @@ features:
 rules:
   - an email belongs to only one user
   - a password has at least 8 characters and is stored hashed
-  - after 5 failed logins for one email, block further attempts for 15 minutes
+  - 5 failed logins for one email within 15 minutes block further attempts with that email, even with the correct password
+  - a successful login resets the failed attempt counter

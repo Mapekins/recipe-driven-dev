@@ -40,6 +40,7 @@ If two recipes disagree, the more specific one wins: `security/` for permissions
 4. Enforce validation and permissions on the server.
 5. Follow the conventions of the chosen framework.
 6. Never edit `recipes/`.
+7. Never substitute a language, framework, database or library named in stack.recipe. If it cannot be made to work, write BLOCKED.md with the error and stop.
 
 This run is non-interactive: do not ask questions.
 

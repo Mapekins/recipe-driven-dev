@@ -3,6 +3,8 @@ recipe: api.auth
 format: JSON
 authentication: "Authorization: Bearer <token>"
 validation error: 422 {"message": string, "errors": {field: [string]}}
+other errors: {"message": string}
+limits: name and email at most 255 characters, email has a valid format
 
 POST /api/register
   who: visitor
