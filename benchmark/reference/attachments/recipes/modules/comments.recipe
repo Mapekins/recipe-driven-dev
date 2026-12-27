@@ -1,0 +1,13 @@
+recipe: comments
+uses: auth, posts, api.comments
+
+features:
+  - anyone can read the comments of a post
+  - a logged-in user can comment on a post
+  - a comment can be deleted by its author or by the author of the post
+
+rules:
+  - the comment author is always the logged-in user, never taken from the input
+  - nobody else can delete a comment
+  - deleting a post deletes its comments
+  - comments are ordered oldest first; comments created at the same time are ordered by id, lowest first

@@ -1,0 +1,12 @@
+recipe: posts
+uses: auth, api.posts
+
+features:
+  - anyone can read a list of posts and a single post
+  - a logged-in user can create a post
+  - an author can update and delete their own post
+
+rules:
+  - the post author is always the logged-in user, never taken from the input
+  - nobody can update or delete another user's post
+  - the list is ordered newest first; posts created at the same time are ordered by id, highest first

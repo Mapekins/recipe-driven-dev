@@ -1,0 +1,24 @@
+recipe: api.tags
+uses: api.posts, api.search
+
+limits: at most 5 tags per post; a name has 1 to 30 characters: a-z, 0-9 and hyphen
+
+PUT /api/posts/{id}/tags
+  who: author
+  input: tags, a list of names, may be empty
+  success: 200 {"tags": [name]}
+  errors: 401 not logged in, 403 not the author, 404 post not found, 422 invalid tags
+
+GET /api/posts/{id}/tags
+  who: anyone
+  success: 200 {"tags": [name]}
+  errors: 404 post not found
+
+GET /api/tags
+  who: anyone
+  success: 200 {"data": [{"name", "posts_count"}]}
+
+GET /api/posts?tag={name}
+  who: anyone
+  input: tag, optional, matched ignoring case; can be combined with q
+  success: 200 {"data": [post]}

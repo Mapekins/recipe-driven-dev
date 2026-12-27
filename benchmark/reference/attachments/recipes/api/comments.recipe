@@ -1,0 +1,21 @@
+recipe: api.comments
+uses: api.auth, api.posts
+
+comment object, never wrapped: {"id", "text", "author": {"id", "name"}, "created_at"}
+limits: text 1 to 1000 characters
+
+GET /api/posts/{id}/comments
+  who: anyone
+  success: 200 {"data": [comment]}
+  errors: 404 post not found
+
+POST /api/posts/{id}/comments
+  who: logged-in user
+  input: text
+  success: 201 comment
+  errors: 401 not logged in, 404 post not found, 422 invalid input
+
+DELETE /api/comments/{id}
+  who: comment author or post author
+  success: 204
+  errors: 401 not logged in, 403 not allowed, 404 comment not found
