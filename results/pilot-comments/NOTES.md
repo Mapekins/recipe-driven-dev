@@ -50,6 +50,25 @@ undefined `login` route (which produced a 500 for non-JSON requests):
 `$middleware->redirectGuestsTo(...)` in `bootstrap/app.php` returns `null`
 for `api/*` requests.
 
+Comments module (`recipes/modules/comments.recipe`, `recipes/api/comments.recipe`):
+
+- `GET /api/posts/{id}/comments` — anyone; 200 `{"data": [comment]}`, oldest
+  first (`created_at` ASC, then `id` ASC for ties); 404 if the post is missing.
+- `POST /api/posts/{id}/comments` — logged-in user; 201 unwrapped comment;
+  author is always the authenticated user (any `user_id`/`author_id` in input
+  is ignored); 401/404/422.
+- `DELETE /api/comments/{id}` — comment author or post author only; 204;
+  401/403/404.
+- Comment object is never wrapped: `{"id", "text", "author": {"id", "name"},
+  "created_at"}`. Limit: text 1–1000 chars (422 beyond).
+- Deleting a post deletes its comments (FK `cascadeOnDelete` on
+  `comments.post_id`, plus `cascadeOnDelete` on `comments.user_id`).
+
+Added: `app/Http/Controllers/Api/CommentController.php`, `app/Models/Comment.php`
+(+ `Post::comments()`, `User::comments()`), `comments` migration,
+`CommentFactory`, comment routes in `routes/api.php`, and
+`tests/Feature/CommentTest.php` (12 tests).
+
 ## Assumptions (missing details)
 
 | recipe | missing detail | choice made |
@@ -63,6 +82,12 @@ for `api/*` requests.
 | api.posts | List pagination not specified | No pagination; full list returned in `{"data": [...]}` |
 | api.posts | Order of 403 vs 404 checks on update/delete not specified | 404 first (missing post), then 403 (not the author), matching the error listing order |
 | api.posts | Extra fields in input (e.g. `user_id`) | Ignored; author always taken from the authenticated user |
+| api.comments | Error message texts for 403/404 not specified | Framework-style messages: "Post not found." / "Comment not found." (404), "You are not allowed to delete this comment." (403) |
+| api.comments | `created_at` format not specified | ISO 8601 via Carbon `toJSON()` (same as posts) |
+| api.comments | List pagination not specified | No pagination; full list returned in `{"data": [...]}` |
+| api.comments | Order of 404 vs 422 checks on create not specified | 404 first (missing post), then 422 validation |
+| api.comments | Order of 403 vs 404 checks on delete not specified | 404 first (missing comment), then 403 (neither comment author nor post author) |
+| api.comments | Extra fields in input (e.g. `user_id`) | Ignored; author always taken from the authenticated user |
 
 ## Conflicts
 
@@ -83,18 +108,30 @@ None found between recipes.
 
 ## Verification
 
-- `php artisan test` inside the app container (sqlite `:memory:`): 21 passed
-  (104 assertions) — 7 pre-existing `AuthTest`s, 12 new `PostTest`s (list ordering
+- `php artisan test` inside the app container (sqlite `:memory:`): 33 passed
+  (145 assertions) — 7 pre-existing `AuthTest`s, 12 `PostTest`s (list ordering
   incl. id tiebreak, unwrapped single post, 404, create-as-author ignoring input ids,
   401s, title/body limits at boundary, author update/delete, 403 for non-authors,
-  both-fields-required), plus 2 framework example tests.
+  both-fields-required), 12 `CommentTest`s (public list oldest-first incl. id
+  tiebreak, 404 for missing post on list/create, create-as-author ignoring input ids,
+  401s, text limits at boundary, delete by comment author, delete by post author,
+  403 for unrelated user, cascade delete of comments with the post), plus 2
+  framework example tests.
 - Live smoke test against the running app (port 8001, since 8000 was already bound by a
   sibling pilot stack on this machine): register → create post (201, author from token)
   → list → update as author → non-author PUT 403 → no-token PUT/GET /me 401 → delete
   (204) → GET deleted post 404. All matched the recipes.
-- Note: plain `docker compose run ... artisan test` inherits the compose MySQL env and
-  fails to connect; tests must be run overriding `DB_CONNECTION=sqlite`,
-  `DB_DATABASE=:memory:` (as phpunit.xml intends).
+- Live smoke test for comments (same stack, via a temporary `!override` port mapping
+  to 8001, not committed to `docker-compose.yml`): register Alice/Bob → Alice creates
+  post → Bob comments (201, author from token, input `user_id` ignored) → public list
+  200 → Bob (comment author) deletes → 204 → Bob comments again → Carol (unrelated)
+  delete 403 → Alice (post author) delete 204 → list empty → missing-post list 404 →
+  empty text 422 → no-token comment 401. All matched the recipes.
+- Note: plain `docker compose run ... artisan test` does not run the tests — the
+  image entrypoint always ends in `php artisan serve`, so the command is swallowed
+  and the container just serves. Run tests with
+  `docker compose run --rm --no-deps --entrypoint php -e DB_CONNECTION=sqlite -e DB_DATABASE=:memory: app artisan test`
+  (overrides the MySQL env as phpunit.xml intends and bypasses the serve entrypoint).
 
 ## Unfinished items
 
