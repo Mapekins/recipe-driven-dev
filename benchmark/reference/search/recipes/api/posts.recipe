@@ -1,0 +1,31 @@
+recipe: api.posts
+uses: api.auth
+
+post object, never wrapped: {"id", "title", "body", "author": {"id", "name"}, "created_at"}
+limits: title 1 to 150 characters, body 1 to 5000 characters
+
+GET /api/posts
+  who: anyone
+  success: 200 {"data": [post]}
+
+GET /api/posts/{id}
+  who: anyone
+  success: 200 post
+  errors: 404 post not found
+
+POST /api/posts
+  who: logged-in user
+  input: title, body
+  success: 201 post
+  errors: 401 not logged in, 422 invalid input
+
+PUT /api/posts/{id}
+  who: author
+  input: title, body (both required)
+  success: 200 post
+  errors: 401 not logged in, 403 not the author, 404 post not found, 422 invalid input
+
+DELETE /api/posts/{id}
+  who: author
+  success: 204
+  errors: 401 not logged in, 403 not the author, 404 post not found
