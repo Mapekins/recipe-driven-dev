@@ -1,0 +1,10 @@
+recipe: data.comments
+
+fields:
+  - id: integer, primary key
+  - text: string
+  - post: reference to a post
+  - author: reference to a user
+  - created_at, updated_at: timestamps
+relations:
+  - a comment belongs to one post and one user

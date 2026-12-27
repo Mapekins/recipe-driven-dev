@@ -1,0 +1,11 @@
+recipe: data.posts
+
+fields:
+  - id: integer, primary key
+  - title: string
+  - body: text
+  - author: reference to a user
+  - created_at, updated_at: timestamps
+relations:
+  - a post belongs to one user
+  - a user has many posts

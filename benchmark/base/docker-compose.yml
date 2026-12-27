@@ -15,6 +15,7 @@ services:
         condition: service_healthy
     volumes:
       - .:/app
+      - vendor:/app/vendor
 
   db:
     image: mysql:8.4
@@ -23,8 +24,6 @@ services:
       MYSQL_USER: laravel
       MYSQL_PASSWORD: laravel
       MYSQL_ROOT_PASSWORD: root
-    ports:
-      - "3306:3306"
     volumes:
       - dbdata:/var/lib/mysql
     healthcheck:
@@ -36,3 +35,4 @@ services:
 
 volumes:
   dbdata:
+  vendor:
