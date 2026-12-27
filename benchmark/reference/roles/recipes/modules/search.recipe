@@ -1,0 +1,11 @@
+recipe: search
+uses: posts, api.search
+
+features:
+  - anyone can search posts by text
+
+rules:
+  - a post matches when its title or its body contains the search text
+  - matching ignores letter case
+  - the search text is taken literally, % and _ have no special meaning
+  - results keep the order of the post list

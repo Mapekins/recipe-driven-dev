@@ -1,0 +1,8 @@
+recipe: api.search
+uses: api.posts
+
+GET /api/posts?q={text}
+  who: anyone
+  input: q, optional, at most 100 characters; missing or empty returns all posts
+  success: 200 {"data": [post]}
+  errors: 422 q too long

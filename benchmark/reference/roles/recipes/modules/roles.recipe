@@ -1,0 +1,16 @@
+recipe: roles
+uses: auth, posts, comments, api.roles
+
+features:
+  - every user has one role: user, moderator or admin
+  - an admin can change another user's role
+  - a moderator or an admin can delete any post and any comment
+
+rules:
+  - a new user always has the role user; a role sent at registration is ignored
+  - this module extends the delete permissions of posts and comments
+  - a moderator or an admin cannot edit another user's post
+  - an admin cannot change their own role
+
+seed:
+  - one admin: name "Admin", email admin@example.lv, password admin-password
