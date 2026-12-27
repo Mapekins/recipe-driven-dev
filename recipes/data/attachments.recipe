@@ -1,0 +1,6 @@
+recipe: data.attachments
+
+fields:
+  - name, size, mime_type, storage path
+relations:
+  - an attachment belongs to one post

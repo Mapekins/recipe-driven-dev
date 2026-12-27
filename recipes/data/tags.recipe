@@ -1,0 +1,6 @@
+recipe: data.tags
+
+fields:
+  - name: string, unique
+relations:
+  - posts and tags are many-to-many

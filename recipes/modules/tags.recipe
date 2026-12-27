@@ -1,0 +1,13 @@
+recipe: tags
+uses: posts, search, api.tags
+
+features:
+  - an author can set the tags of their post
+  - anyone can read the tags of a post and the list of used tags
+  - anyone can filter posts by one tag, also together with a text search
+
+rules:
+  - setting tags replaces all previous tags of the post
+  - names are trimmed and converted to lower case, then duplicates are removed
+  - tags of a post and the tag list are sorted alphabetically
+  - a tag that no post uses is not listed

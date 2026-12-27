@@ -1,0 +1,4 @@
+recipe: data.roles
+
+fields:
+  - user.role: string, default "user"
