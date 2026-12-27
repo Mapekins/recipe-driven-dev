@@ -1,0 +1,13 @@
+recipe: api.roles
+uses: api.auth
+
+GET /api/me/role
+  who: logged-in user
+  success: 200 {"role": "user" | "moderator" | "admin"}
+  errors: 401 not logged in
+
+PUT /api/users/{id}/role
+  who: admin
+  input: role
+  success: 200 {"id", "role"}
+  errors: 401 not logged in, 403 not an admin or own role, 404 user not found, 422 unknown role

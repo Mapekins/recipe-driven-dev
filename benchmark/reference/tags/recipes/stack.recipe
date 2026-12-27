@@ -1,0 +1,8 @@
+recipe: stack
+
+language: PHP 8.4
+framework: Laravel 13
+database: MySQL 8.4 (official image; allow a slow first start in the healthcheck)
+libraries:
+  - Laravel Sanctum for API tokens
+runtime: Docker Compose
