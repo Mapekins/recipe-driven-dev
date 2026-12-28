@@ -7,7 +7,7 @@ from pathlib import Path
 
 # The prompt is sent to every agent on stdin.
 AGENTS = {
-    "commandcode": ["command-code", "-p", "--output-format", "json", "--skip-onboarding", "--trust", "--yolo"],
+    "commandcode": ["command-code", "-p", "--output-format", "json", "--skip-onboarding", "--trust", "--yolo", "--max-turns", "200"],
     "claude": ["claude", "-p", "--output-format", "json", "--dangerously-skip-permissions"],
     "codex": ["codex", "exec", "--sandbox", "workspace-write", "--skip-git-repo-check", "--json", "-"],
 }
@@ -70,7 +70,7 @@ def run_agent(folder, out, agent, model):
     with open(out / "agent.log", "wb") as log:
         try:
             code = subprocess.run(command, cwd=folder, input=prompt, stdout=log,
-                                  stderr=subprocess.STDOUT, timeout=3600).returncode
+                                  stderr=subprocess.STDOUT, timeout=5400).returncode
         except subprocess.TimeoutExpired:
             code = "timeout"
     return code, round(time.time() - start)
@@ -144,7 +144,7 @@ def main():
 
     if "BLOCKED.md" in notes:
         row["status"] = "blocked"
-    elif code != 0:
+    elif code not in (0, 8, "timeout"):  # 8 = turn limit: test what was built
         row["status"] = f"agent_exit_{code}"
     else:
         with open(out / "docker.log", "wb") as docker_log:
@@ -156,7 +156,7 @@ def main():
                 compose(folder, "logs", "--no-color", log=docker_log)
             else:
                 time.sleep(5)
-                row.update(run_tests(out, a.module), status="tested")
+                row.update(run_tests(out, a.module), status=f"tested_agent_exit_{code}" if code else "tested")
             if not a.keep:
                 compose(folder, "down", "-v", log=docker_log)
 
