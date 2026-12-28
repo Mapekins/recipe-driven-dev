@@ -1,0 +1,380 @@
+ Container 1228-002429-auth-l1-commandcode-app-1 Stopping 
+ Container 1228-002429-auth-l1-commandcode-app-1 Stopped 
+ Container 1228-002429-auth-l1-commandcode-app-1 Removing 
+ Container 1228-002429-auth-l1-commandcode-app-1 Removed 
+ Container 1228-002429-auth-l1-commandcode-db-1 Stopping 
+ Container 1228-002429-auth-l1-commandcode-db-1 Stopped 
+ Container 1228-002429-auth-l1-commandcode-db-1 Removing 
+ Container 1228-002429-auth-l1-commandcode-db-1 Removed 
+ Volume 1228-002429-auth-l1-commandcode_dbdata Removing 
+ Volume 1228-002429-auth-l1-commandcode_vendor Removing 
+ Network 1228-002429-auth-l1-commandcode_default Removing 
+ Volume 1228-002429-auth-l1-commandcode_vendor Removed 
+ Volume 1228-002429-auth-l1-commandcode_dbdata Removed 
+ Network 1228-002429-auth-l1-commandcode_default Removed 
+ Image 1228-002429-auth-l1-commandcode-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 591B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 610B done
+#2 DONE 0.5s
+
+#3 [internal] load metadata for docker.io/library/php:8.4-cli
+#3 DONE 14.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context:
+#4 transferring context: 206B done
+#4 DONE 0.4s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [1/7] FROM docker.io/library/php:8.4-cli@sha256:d651ca5519da2540f5c7c90488f6e6296a8a768abe6d379a6f53b73d5c413b89
+#6 resolve docker.io/library/php:8.4-cli@sha256:d651ca5519da2540f5c7c90488f6e6296a8a768abe6d379a6f53b73d5c413b89
+#6 resolve docker.io/library/php:8.4-cli@sha256:d651ca5519da2540f5c7c90488f6e6296a8a768abe6d379a6f53b73d5c413b89 8.6s done
+#6 DONE 8.7s
+
+#5 [internal] load build context
+#5 transferring context:
+#5 transferring context: 10.27kB done
+#5 DONE 8.3s
+
+#7 [2/7] RUN apt-get update && apt-get install -y     git unzip libzip-dev libonig-dev libxml2-dev default-mysql-client     && docker-php-ext-install pdo_mysql mbstring bcmath zip xml     && curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer     && apt-get clean && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [3/7] WORKDIR /app
+#8 CACHED
+
+#9 [4/7] COPY . .
+#9 DONE 19.2s
+
+#10 [5/7] RUN composer install --no-interaction --prefer-dist --optimize-autoloader
+#10 2.191 Installing dependencies from lock file (including require-dev)
+#10 2.194 Verifying lock file contents can be installed on current platform.
+#10 2.355 Package operations: 110 installs, 0 updates, 0 removals
+#10 2.360   - Downloading doctrine/inflector (2.1.1)
+#10 2.361   - Downloading doctrine/lexer (3.0.3)
+#10 2.362   - Downloading dragonmantank/cron-expression (v3.6.1)
+#10 2.363   - Downloading symfony/deprecation-contracts (v3.8.1)
+#10 2.364   - Downloading psr/container (2.0.2)
+#10 2.365   - Downloading fakerphp/faker (v1.24.1)
+#10 2.366   - Downloading symfony/polyfill-mbstring (v1.44.1)
+#10 2.367   - Downloading symfony/polyfill-deepclone (v1.44.1)
+#10 2.368   - Downloading symfony/http-foundation (v8.2.2)
+#10 2.369   - Downloading fruitcake/php-cors (v1.4.0)
+#10 2.370   - Downloading symfony/polyfill-php82 (v1.43.0)
+#10 2.370   - Downloading symfony/polyfill-php80 (v1.43.0)
+#10 2.372   - Downloading psr/http-message (2.0)
+#10 2.372   - Downloading psr/http-factory (1.1.0)
+#10 2.373   - Downloading psr/http-client (1.0.3)
+#10 2.374   - Downloading guzzlehttp/psr7 (3.8.0)
+#10 2.375   - Downloading guzzlehttp/promises (3.3.0)
+#10 2.375   - Downloading guzzlehttp/guzzle (8.9.1)
+#10 2.376   - Downloading guzzlehttp/uri-template (v2.0.1)
+#10 2.376   - Downloading symfony/polyfill-intl-normalizer (v1.43.0)
+#10 2.377   - Downloading symfony/polyfill-intl-grapheme (v1.44.1)
+#10 2.378   - Downloading symfony/polyfill-ctype (v1.37.0)
+#10 2.378   - Downloading symfony/string (v8.2.2)
+#10 2.379   - Downloading symfony/service-contracts (v3.8.1)
+#10 2.379   - Downloading symfony/polyfill-php85 (v1.44.0)
+#10 2.380   - Downloading symfony/console (v8.2.2)
+#10 2.381   - Downloading nunomaduro/termwind (v2.4.1)
+#10 2.382   - Downloading voku/portable-ascii (2.1.1)
+#10 2.383   - Downloading phpoption/phpoption (1.10.0)
+#10 2.384   - Downloading graham-campbell/result-type (v1.2.0)
+#10 2.385   - Downloading vlucas/phpdotenv (v5.8.1)
+#10 2.386   - Downloading symfony/css-selector (v8.2.1)
+#10 2.387   - Downloading tijsverkoyen/css-to-inline-styles (v2.4.0)
+#10 2.388   - Downloading symfony/var-dumper (v8.2.1)
+#10 2.388   - Downloading symfony/uid (v8.2.1)
+#10 2.389   - Downloading symfony/routing (v8.2.2)
+#10 2.390   - Downloading symfony/process (v8.2.2)
+#10 2.390   - Downloading symfony/polyfill-php86 (v1.44.1)
+#10 2.391   - Downloading symfony/polyfill-php84 (v1.43.0)
+#10 2.392   - Downloading symfony/polyfill-intl-idn (v1.43.0)
+#10 2.392   - Downloading symfony/mime (v8.2.2)
+#10 2.393   - Downloading psr/event-dispatcher (1.0.0)
+#10 2.394   - Downloading symfony/event-dispatcher-contracts (v3.8.1)
+#10 2.394   - Downloading symfony/event-dispatcher (v8.2.1)
+#10 2.395   - Downloading psr/log (3.0.2)
+#10 2.396   - Downloading egulias/email-validator (4.0.5)
+#10 2.397   - Downloading symfony/mailer (v8.2.2)
+#10 2.397   - Downloading symfony/error-handler (v8.2.2)
+#10 2.398   - Downloading symfony/http-kernel (v8.2.2)
+#10 2.399   - Downloading symfony/finder (v8.2.2)
+#10 2.400   - Downloading ramsey/collection (2.1.1)
+#10 2.401   - Downloading brick/math (1.0.0)
+#10 2.401   - Downloading ramsey/uuid (4.10.0)
+#10 2.402   - Downloading psr/simple-cache (3.0.0)
+#10 2.402   - Downloading symfony/translation-contracts (v3.8.1)
+#10 2.403   - Downloading symfony/translation (v8.2.2)
+#10 2.404   - Downloading symfony/polyfill-time (v1.42.0)
+#10 2.404   - Downloading psr/clock (1.0.0)
+#10 2.405   - Downloading symfony/clock (v8.2.0)
+#10 2.406   - Downloading carbonphp/carbon-doctrine-types (3.2.1)
+#10 2.407   - Downloading nesbot/carbon (3.17.0)
+#10 2.408   - Downloading monolog/monolog (3.14.0)
+#10 2.409   - Downloading league/uri-interfaces (7.10.1)
+#10 2.409   - Downloading league/uri (7.10.1)
+#10 2.410   - Downloading league/mime-type-detection (1.17.0)
+#10 2.410   - Downloading league/flysystem-local (3.35.3)
+#10 2.411   - Downloading league/flysystem (3.36.0)
+#10 2.412   - Downloading nette/utils (v4.1.7)
+#10 2.413   - Downloading nette/schema (v1.4.0)
+#10 2.414   - Downloading dflydev/dot-access-data (v3.0.3)
+#10 2.414   - Downloading league/config (v1.2.0)
+#10 2.415   - Downloading league/commonmark (2.11.5)
+#10 2.416   - Downloading laravel/serializable-closure (v2.2.0)
+#10 2.416   - Downloading laravel/prompts (v0.3.29)
+#10 2.417   - Downloading laravel/framework (v13.49.0)
+#10 2.417   - Downloading laravel/pail (v1.3.0)
+#10 2.418   - Downloading laravel/agent-detector (v2.0.5)
+#10 2.419   - Downloading laravel/pao (v1.1.7)
+#10 2.419   - Downloading laravel/pint (v1.33.0)
+#10 2.420   - Downloading laravel/sanctum (v4.5.0)
+#10 2.421   - Downloading nikic/php-parser (v5.10.0)
+#10 2.422   - Downloading psy/psysh (v0.12.24)
+#10 2.422   - Downloading laravel/tinker (v3.2.0)
+#10 2.423   - Downloading hamcrest/hamcrest-php (v3.0.0)
+#10 2.424   - Downloading mockery/mockery (1.6.15)
+#10 2.425   - Downloading filp/whoops (2.19.5)
+#10 2.426   - Downloading nunomaduro/collision (v8.10.0)
+#10 2.427   - Downloading staabm/side-effects-detector (1.0.6)
+#10 2.428   - Downloading sebastian/version (6.0.2)
+#10 2.429   - Downloading sebastian/type (6.0.4)
+#10 2.429   - Downloading sebastian/recursion-context (7.0.1)
+#10 2.430   - Downloading sebastian/object-reflector (5.0.0)
+#10 2.430   - Downloading sebastian/object-enumerator (7.0.0)
+#10 2.431   - Downloading sebastian/global-state (8.0.5)
+#10 2.432   - Downloading sebastian/exporter (7.0.3)
+#10 2.432   - Downloading sebastian/environment (8.1.2)
+#10 2.433   - Downloading sebastian/diff (7.0.2)
+#10 2.433   - Downloading sebastian/comparator (7.1.9)
+#10 2.434   - Downloading sebastian/cli-parser (4.2.1)
+#10 2.435   - Downloading phpunit/php-timer (8.0.0)
+#10 2.435   - Downloading phpunit/php-text-template (5.0.1)
+#10 2.436   - Downloading phpunit/php-invoker (6.0.0)
+#10 2.436   - Downloading phpunit/php-file-iterator (6.0.2)
+#10 2.437   - Downloading theseer/tokenizer (2.0.1)
+#10 2.438   - Downloading sebastian/lines-of-code (4.0.1)
+#10 2.439   - Downloading sebastian/complexity (5.0.1)
+#10 2.439   - Downloading phpunit/php-code-coverage (12.5.11)
+#10 2.440   - Downloading phar-io/version (3.2.1)
+#10 2.441   - Downloading phar-io/manifest (2.0.4)
+#10 2.441   - Downloading phpunit/phpunit (12.5.51)
+#10 2.447    0/110 [>---------------------------]   0%
+#10 3.095   11/110 [==>-------------------------]  10%
+#10 3.514   24/110 [======>---------------------]  21%
+#10 3.857   36/110 [=========>------------------]  32%
+#10 4.080   44/110 [===========>----------------]  40%
+#10 4.523   57/110 [==============>-------------]  51%
+#10 4.744   67/110 [=================>----------]  60%
+#10 5.046   79/110 [====================>-------]  71%
+#10 5.346   88/110 [======================>-----]  80%
+#10 5.570  100/110 [=========================>--]  90%
+#10 6.122  110/110 [============================] 100%
+#10 6.122   - Installing doctrine/inflector (2.1.1): Extracting archive
+#10 6.124   - Installing doctrine/lexer (3.0.3): Extracting archive
+#10 6.125   - Installing dragonmantank/cron-expression (v3.6.1): Extracting archive
+#10 6.126   - Installing symfony/deprecation-contracts (v3.8.1): Extracting archive
+#10 6.128   - Installing psr/container (2.0.2): Extracting archive
+#10 6.128   - Installing fakerphp/faker (v1.24.1): Extracting archive
+#10 6.130   - Installing symfony/polyfill-mbstring (v1.44.1): Extracting archive
+#10 6.131   - Installing symfony/polyfill-deepclone (v1.44.1): Extracting archive
+#10 6.132   - Installing symfony/http-foundation (v8.2.2): Extracting archive
+#10 6.133   - Installing fruitcake/php-cors (v1.4.0): Extracting archive
+#10 6.134   - Installing symfony/polyfill-php82 (v1.43.0): Extracting archive
+#10 6.135   - Installing symfony/polyfill-php80 (v1.43.0): Extracting archive
+#10 6.136   - Installing psr/http-message (2.0): Extracting archive
+#10 6.136   - Installing psr/http-factory (1.1.0): Extracting archive
+#10 6.137   - Installing psr/http-client (1.0.3): Extracting archive
+#10 6.138   - Installing guzzlehttp/psr7 (3.8.0): Extracting archive
+#10 6.138   - Installing guzzlehttp/promises (3.3.0): Extracting archive
+#10 6.139   - Installing guzzlehttp/guzzle (8.9.1): Extracting archive
+#10 6.140   - Installing guzzlehttp/uri-template (v2.0.1): Extracting archive
+#10 6.140   - Installing symfony/polyfill-intl-normalizer (v1.43.0): Extracting archive
+#10 6.141   - Installing symfony/polyfill-intl-grapheme (v1.44.1): Extracting archive
+#10 6.142   - Installing symfony/polyfill-ctype (v1.37.0): Extracting archive
+#10 6.143   - Installing symfony/string (v8.2.2): Extracting archive
+#10 6.143   - Installing symfony/service-contracts (v3.8.1): Extracting archive
+#10 6.144   - Installing symfony/polyfill-php85 (v1.44.0): Extracting archive
+#10 6.145   - Installing symfony/console (v8.2.2): Extracting archive
+#10 6.145   - Installing nunomaduro/termwind (v2.4.1): Extracting archive
+#10 6.146   - Installing voku/portable-ascii (2.1.1): Extracting archive
+#10 6.147   - Installing phpoption/phpoption (1.10.0): Extracting archive
+#10 6.147   - Installing graham-campbell/result-type (v1.2.0): Extracting archive
+#10 6.148   - Installing vlucas/phpdotenv (v5.8.1): Extracting archive
+#10 6.148   - Installing symfony/css-selector (v8.2.1): Extracting archive
+#10 6.149   - Installing tijsverkoyen/css-to-inline-styles (v2.4.0): Extracting archive
+#10 6.150   - Installing symfony/var-dumper (v8.2.1): Extracting archive
+#10 6.150   - Installing symfony/uid (v8.2.1): Extracting archive
+#10 6.151   - Installing symfony/routing (v8.2.2): Extracting archive
+#10 6.152   - Installing symfony/process (v8.2.2): Extracting archive
+#10 6.152   - Installing symfony/polyfill-php86 (v1.44.1): Extracting archive
+#10 6.153   - Installing symfony/polyfill-php84 (v1.43.0): Extracting archive
+#10 6.154   - Installing symfony/polyfill-intl-idn (v1.43.0): Extracting archive
+#10 6.154   - Installing symfony/mime (v8.2.2): Extracting archive
+#10 6.155   - Installing psr/event-dispatcher (1.0.0): Extracting archive
+#10 6.156   - Installing symfony/event-dispatcher-contracts (v3.8.1): Extracting archive
+#10 6.157   - Installing symfony/event-dispatcher (v8.2.1): Extracting archive
+#10 6.157   - Installing psr/log (3.0.2): Extracting archive
+#10 6.158   - Installing egulias/email-validator (4.0.5): Extracting archive
+#10 6.158   - Installing symfony/mailer (v8.2.2): Extracting archive
+#10 6.159   - Installing symfony/error-handler (v8.2.2): Extracting archive
+#10 6.160   - Installing symfony/http-kernel (v8.2.2): Extracting archive
+#10 6.161   - Installing symfony/finder (v8.2.2): Extracting archive
+#10 6.161   - Installing ramsey/collection (2.1.1): Extracting archive
+#10 6.162   - Installing brick/math (1.0.0): Extracting archive
+#10 6.162   - Installing ramsey/uuid (4.10.0): Extracting archive
+#10 6.163   - Installing psr/simple-cache (3.0.0): Extracting archive
+#10 6.164   - Installing symfony/translation-contracts (v3.8.1): Extracting archive
+#10 6.164   - Installing symfony/translation (v8.2.2): Extracting archive
+#10 6.165   - Installing symfony/polyfill-time (v1.42.0): Extracting archive
+#10 6.166   - Installing psr/clock (1.0.0): Extracting archive
+#10 6.166   - Installing symfony/clock (v8.2.0): Extracting archive
+#10 6.167   - Installing carbonphp/carbon-doctrine-types (3.2.1): Extracting archive
+#10 6.168   - Installing nesbot/carbon (3.17.0): Extracting archive
+#10 6.168   - Installing monolog/monolog (3.14.0): Extracting archive
+#10 6.169   - Installing league/uri-interfaces (7.10.1): Extracting archive
+#10 6.169   - Installing league/uri (7.10.1): Extracting archive
+#10 6.170   - Installing league/mime-type-detection (1.17.0): Extracting archive
+#10 6.171   - Installing league/flysystem-local (3.35.3): Extracting archive
+#10 6.172   - Installing league/flysystem (3.36.0): Extracting archive
+#10 6.172   - Installing nette/utils (v4.1.7): Extracting archive
+#10 6.173   - Installing nette/schema (v1.4.0): Extracting archive
+#10 6.174   - Installing dflydev/dot-access-data (v3.0.3): Extracting archive
+#10 6.174   - Installing league/config (v1.2.0): Extracting archive
+#10 6.175   - Installing league/commonmark (2.11.5): Extracting archive
+#10 6.176   - Installing laravel/serializable-closure (v2.2.0): Extracting archive
+#10 6.176   - Installing laravel/prompts (v0.3.29): Extracting archive
+#10 6.177   - Installing laravel/framework (v13.49.0): Extracting archive
+#10 6.178   - Installing laravel/pail (v1.3.0): Extracting archive
+#10 6.178   - Installing laravel/agent-detector (v2.0.5): Extracting archive
+#10 6.179   - Installing laravel/pao (v1.1.7): Extracting archive
+#10 6.179   - Installing laravel/pint (v1.33.0): Extracting archive
+#10 6.180   - Installing laravel/sanctum (v4.5.0): Extracting archive
+#10 6.181   - Installing nikic/php-parser (v5.10.0): Extracting archive
+#10 6.181   - Installing psy/psysh (v0.12.24): Extracting archive
+#10 6.182   - Installing laravel/tinker (v3.2.0): Extracting archive
+#10 6.183   - Installing hamcrest/hamcrest-php (v3.0.0): Extracting archive
+#10 6.183   - Installing mockery/mockery (1.6.15): Extracting archive
+#10 6.184   - Installing filp/whoops (2.19.5): Extracting archive
+#10 6.185   - Installing nunomaduro/collision (v8.10.0): Extracting archive
+#10 6.186   - Installing staabm/side-effects-detector (1.0.6): Extracting archive
+#10 6.220   - Installing sebastian/version (6.0.2): Extracting archive
+#10 6.220   - Installing sebastian/type (6.0.4): Extracting archive
+#10 6.221   - Installing sebastian/recursion-context (7.0.1): Extracting archive
+#10 6.222   - Installing sebastian/object-reflector (5.0.0): Extracting archive
+#10 6.222   - Installing sebastian/object-enumerator (7.0.0): Extracting archive
+#10 6.223   - Installing sebastian/global-state (8.0.5): Extracting archive
+#10 6.224   - Installing sebastian/exporter (7.0.3): Extracting archive
+#10 6.225   - Installing sebastian/environment (8.1.2): Extracting archive
+#10 6.226   - Installing sebastian/diff (7.0.2): Extracting archive
+#10 6.227   - Installing sebastian/comparator (7.1.9): Extracting archive
+#10 6.227   - Installing sebastian/cli-parser (4.2.1): Extracting archive
+#10 6.228   - Installing phpunit/php-timer (8.0.0): Extracting archive
+#10 6.229   - Installing phpunit/php-text-template (5.0.1): Extracting archive
+#10 6.230   - Installing phpunit/php-invoker (6.0.0): Extracting archive
+#10 6.231   - Installing phpunit/php-file-iterator (6.0.2): Extracting archive
+#10 6.231   - Installing theseer/tokenizer (2.0.1): Extracting archive
+#10 6.232   - Installing sebastian/lines-of-code (4.0.1): Extracting archive
+#10 6.233   - Installing sebastian/complexity (5.0.1): Extracting archive
+#10 6.233   - Installing phpunit/php-code-coverage (12.5.11): Extracting archive
+#10 6.234   - Installing phar-io/version (3.2.1): Extracting archive
+#10 6.235   - Installing phar-io/manifest (2.0.4): Extracting archive
+#10 6.236   - Installing phpunit/phpunit (12.5.51): Extracting archive
+#10 6.241    0/110 [>---------------------------]   0%
+#10 6.936   20/110 [=====>----------------------]  18%
+#10 7.085   29/110 [=======>--------------------]  26%
+#10 7.258   35/110 [========>-------------------]  31%
+#10 7.397   45/110 [===========>----------------]  40%
+#10 7.508   55/110 [==============>-------------]  50%
+#10 7.672   70/110 [=================>----------]  63%
+#10 7.781   80/110 [====================>-------]  72%
+#10 8.002   96/110 [========================>---]  87%
+#10 8.154   99/110 [=========================>--]  90%
+#10 8.442  110/110 [============================] 100%
+#10 8.613 Generating optimized autoload files
+#10 9.278 > Illuminate\Foundation\ComposerScripts::postAutoloadDump
+#10 9.330 > @php artisan package:discover --ansi
+#10 9.450 
+#10 9.450   [37;44m INFO [39;49m Discovering packages.  
+#10 9.450 
+#10 9.690   laravel/pail [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#10 9.690   laravel/pao [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#10 9.690   laravel/sanctum [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#10 9.691   laravel/tinker [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#10 9.691   nesbot/carbon [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#10 9.692   nunomaduro/collision [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#10 9.692   nunomaduro/termwind [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+#10 9.692 
+#10 9.699 79 packages you are using are looking for funding.
+#10 9.699 Use the `composer fund` command to find out more!
+#10 DONE 10.2s
+
+#11 [6/7] COPY docker/entrypoint.sh /entrypoint.sh
+#11 DONE 1.7s
+
+#12 [7/7] RUN chmod +x /entrypoint.sh
+#12 DONE 2.1s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 10.0s done
+#13 exporting manifest sha256:cbc11aa5062c2e4c124314200d44e59f5c658f2c90e51c60f10b1ee387c54651
+#13 exporting manifest sha256:cbc11aa5062c2e4c124314200d44e59f5c658f2c90e51c60f10b1ee387c54651 0.4s done
+#13 exporting config sha256:fdfd156757ea927ef78e61b86db6df01b57e04867229da187d5ea7acd5b766b7
+#13 exporting config sha256:fdfd156757ea927ef78e61b86db6df01b57e04867229da187d5ea7acd5b766b7 0.4s done
+#13 exporting attestation manifest sha256:741804c38bf160cc52b96a55843e11d178b7a723c9bb739ab5967bbd61fa748a
+#13 exporting attestation manifest sha256:741804c38bf160cc52b96a55843e11d178b7a723c9bb739ab5967bbd61fa748a 0.8s done
+#13 exporting manifest list sha256:a30b5367020d8b1bd98a7e22d3f5b9dfec70c1ad435f8d95c842411dc4f7aed7
+#13 exporting manifest list sha256:a30b5367020d8b1bd98a7e22d3f5b9dfec70c1ad435f8d95c842411dc4f7aed7 0.9s done
+#13 naming to docker.io/library/1228-002429-auth-l1-commandcode-app:latest
+#13 naming to docker.io/library/1228-002429-auth-l1-commandcode-app:latest 0.3s done
+#13 unpacking to docker.io/library/1228-002429-auth-l1-commandcode-app:latest
+#13 unpacking to docker.io/library/1228-002429-auth-l1-commandcode-app:latest 4.1s done
+#13 DONE 17.5s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image 1228-002429-auth-l1-commandcode-app Built 
+ Volume 1228-002429-auth-l1-commandcode_vendor Creating 
+ Volume 1228-002429-auth-l1-commandcode_dbdata Creating 
+ Network 1228-002429-auth-l1-commandcode_default Creating 
+ Volume 1228-002429-auth-l1-commandcode_vendor Creating 
+ Volume 1228-002429-auth-l1-commandcode_dbdata Creating 
+ Network 1228-002429-auth-l1-commandcode_default Creating 
+ Volume 1228-002429-auth-l1-commandcode_vendor Created 
+ Volume 1228-002429-auth-l1-commandcode_vendor Created 
+ Volume 1228-002429-auth-l1-commandcode_dbdata Created 
+ Volume 1228-002429-auth-l1-commandcode_dbdata Created 
+ Network 1228-002429-auth-l1-commandcode_default Created 
+ Network 1228-002429-auth-l1-commandcode_default Created 
+ Container 1228-002429-auth-l1-commandcode-db-1 Creating 
+ Container 1228-002429-auth-l1-commandcode-db-1 Created 
+ Container 1228-002429-auth-l1-commandcode-app-1 Creating 
+ Container 1228-002429-auth-l1-commandcode-app-1 Created 
+ Container 1228-002429-auth-l1-commandcode-db-1 Starting 
+ Container 1228-002429-auth-l1-commandcode-db-1 Started 
+ Container 1228-002429-auth-l1-commandcode-db-1 Waiting 
+ Container 1228-002429-auth-l1-commandcode-db-1 Healthy 
+ Container 1228-002429-auth-l1-commandcode-app-1 Starting 
+ Container 1228-002429-auth-l1-commandcode-app-1 Started 
+ Container 1228-002429-auth-l1-commandcode-app-1 Stopping 
+ Container 1228-002429-auth-l1-commandcode-app-1 Stopped 
+ Container 1228-002429-auth-l1-commandcode-app-1 Removing 
+ Container 1228-002429-auth-l1-commandcode-app-1 Removed 
+ Container 1228-002429-auth-l1-commandcode-db-1 Stopping 
+ Container 1228-002429-auth-l1-commandcode-db-1 Stopped 
+ Container 1228-002429-auth-l1-commandcode-db-1 Removing 
+ Container 1228-002429-auth-l1-commandcode-db-1 Removed 
+ Volume 1228-002429-auth-l1-commandcode_dbdata Removing 
+ Network 1228-002429-auth-l1-commandcode_default Removing 
+ Volume 1228-002429-auth-l1-commandcode_vendor Removing 
+ Volume 1228-002429-auth-l1-commandcode_dbdata Removed 
+ Volume 1228-002429-auth-l1-commandcode_vendor Removed 
+ Network 1228-002429-auth-l1-commandcode_default Removed 
