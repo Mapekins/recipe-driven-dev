@@ -1,0 +1,13 @@
+recipe: api.export
+uses: api.posts, api.search, api.tags, api.roles
+
+GET /api/posts/export
+  who: logged-in user
+  input: q, tag, all (all optional); all=1 exports the posts of all users and is for admin only
+  success: 200 CSV, UTF-8 without BOM, comma separated, standard quoting
+           Content-Type: text/csv; charset=utf-8
+           Content-Disposition: attachment; filename="posts.csv"
+  columns, first line is the header: id,title,author,created_at,comments_count,tags
+  author: the name; tags: joined with ";", empty when there are none
+  order: newest first
+  errors: 401 not logged in, 403 all=1 without admin role, 422 q too long

@@ -1,0 +1,11 @@
+recipe: export
+uses: posts, comments, tags, search, roles, api.export
+
+features:
+  - a user can download their posts as a CSV file
+  - an admin can download the posts of all users
+
+rules:
+  - the search and tag filters work the same way as in the post list
+  - the file contains all matching posts, it is not split into pages
+  - a value that a spreadsheet could run as a formula (starts with =, +, - or @) gets a ' in front of it
