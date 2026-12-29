@@ -1,0 +1,22 @@
+recipe: api.notifications
+uses: api.auth, api.pagination
+
+notification object: {"id", "type", "post_id", "comment_id", "actor": {"id", "name"}, "read": boolean, "created_at"}
+actor: the user who commented or deleted
+comment_id: null when a post was deleted
+
+GET /api/notifications
+  who: logged-in user, sees only own notifications
+  input: page, per_page
+  success: 200 list response, newest first, meta also has "unread": number of all unread notifications
+  errors: 401 not logged in, 422 invalid parameter
+
+POST /api/notifications/{id}/read
+  who: owner of the notification
+  success: 204, also when already read
+  errors: 401 not logged in, 404 not found or belongs to another user
+
+POST /api/notifications/read-all
+  who: logged-in user
+  success: 204, marks all own notifications as read
+  errors: 401 not logged in

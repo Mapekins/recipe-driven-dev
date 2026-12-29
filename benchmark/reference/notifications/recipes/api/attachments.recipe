@@ -1,0 +1,26 @@
+recipe: api.attachments
+uses: api.posts
+
+limits: PNG, JPEG or PDF; at most 1048576 bytes
+attachment object: {"id", "name", "size", "mime_type"}
+
+POST /api/posts/{id}/attachments
+  who: author
+  input: multipart/form-data, field "file"
+  success: 201 attachment
+  errors: 401 not logged in, 403 not the author, 404 post not found, 422 missing file, wrong type or too large
+
+GET /api/posts/{id}/attachments
+  who: anyone
+  success: 200 {"data": [attachment]}, oldest first
+  errors: 404 post not found
+
+GET /api/attachments/{id}
+  who: anyone
+  success: 200 file content, Content-Type = mime_type, Content-Disposition: attachment with the file name
+  errors: 404 not found
+
+DELETE /api/attachments/{id}
+  who: post author
+  success: 204
+  errors: 401 not logged in, 403 not the post author, 404 not found

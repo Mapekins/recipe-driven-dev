@@ -1,0 +1,11 @@
+recipe: pagination
+uses: posts, comments, search, tags, api.pagination
+
+features:
+  - long lists of posts and comments are split into pages
+  - anyone can choose how posts are sorted
+
+rules:
+  - applies to the post list, including search and tag filter, and to the comment list of a post
+  - the list of tags and the list of attachments are not split into pages
+  - the total counts all matching items, not only the items on the page

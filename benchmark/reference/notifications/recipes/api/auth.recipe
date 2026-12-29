@@ -1,0 +1,29 @@
+recipe: api.auth
+
+format: JSON
+authentication: "Authorization: Bearer <token>"
+validation error: 422 {"message": string, "errors": {field: [string]}}
+other errors: {"message": string}
+limits: name and email at most 255 characters, email has a valid format
+
+POST /api/register
+  who: visitor
+  input: name, email, password
+  success: 201 {"user": {"id", "name", "email"}, "token": string}
+  errors: 422 invalid or already used input
+
+POST /api/login
+  who: visitor
+  input: email, password
+  success: 200 {"user": {"id", "name", "email"}, "token": string}
+  errors: 401 wrong credentials, 429 too many attempts
+
+GET /api/me
+  who: logged-in user
+  success: 200 {"id", "name", "email"}
+  errors: 401 not logged in
+
+POST /api/logout
+  who: logged-in user
+  success: 204
+  errors: 401 not logged in
