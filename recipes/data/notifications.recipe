@@ -1,0 +1,7 @@
+recipe: data.notifications
+
+fields:
+  - type, post id, comment id (may be empty), read time (may be empty)
+relations:
+  - a notification belongs to one user (recipient) and one actor
+  - the post id stays stored after the post is deleted

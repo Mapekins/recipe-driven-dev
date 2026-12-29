@@ -1,0 +1,16 @@
+recipe: notifications
+uses: posts, comments, roles, pagination, api.notifications
+
+features:
+  - a user is told about new comments that concern them
+  - a user is told when staff remove their post or comment
+  - a user can list notifications and mark them as read
+
+rules:
+  - type "comment": someone else commented on the user's post
+  - type "reply": someone else commented on a post of another author where the user has commented before
+  - one comment gives a user at most one notification, and nobody is notified about their own action
+  - type "moderation": a moderator or admin deleted the user's post or comment
+  - staff deleting a comment under their own post act as post author, not as staff, so there is no moderation notification
+  - deleting a post by staff tells only the post author, not the people who commented on it
+  - deleting a comment or a post removes its "comment" and "reply" notifications, "moderation" notifications stay

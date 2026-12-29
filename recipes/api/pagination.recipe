@@ -1,0 +1,18 @@
+recipe: api.pagination
+uses: api.posts, api.comments, api.search, api.tags
+
+this recipe changes the list responses of the recipes above where they differ
+
+list response: 200 {"data": [item], "meta": {"page": number, "per_page": number, "total": number}}
+parameters: page, optional, whole number from 1, default 1; per_page, optional, whole number 1 to 50, default 10
+page after the last one: 200 with empty data
+invalid parameter: 422
+
+GET /api/posts
+  input: page, per_page, sort, q, tag (all optional, can be combined)
+  sort: newest (default), oldest, most_commented
+  most_commented: more existing comments first, equal counts newest first
+
+GET /api/posts/{id}/comments
+  input: page, per_page
+  order: oldest first

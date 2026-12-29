@@ -11,7 +11,8 @@ AGENTS = {
     "claude": ["claude", "-p", "--output-format", "json", "--dangerously-skip-permissions"],
     "codex": ["codex", "exec", "--sandbox", "workspace-write", "--skip-git-repo-check", "--json", "-"],
 }
-MODULES = ["auth", "posts", "comments", "search", "roles", "tags", "attachments"]
+MODULES = ["auth", "posts", "comments", "search", "roles", "tags", "attachments",
+           "pagination", "notifications", "export"]
 LEVELS = {"L1": ["modules", "api"]}
 LEVELS["L2"] = LEVELS["L1"] + ["data", "security"]
 LEVELS["L3"] = LEVELS["L2"] + ["product", "ui", "ux", "tests", "ops"]
