@@ -43,7 +43,8 @@ def prepare(folder, module, level):
     if not source.is_dir():
         sys.exit(f"Missing {source}")
     shutil.copytree(source, folder, ignore=shutil.ignore_patterns(
-        "vendor", "node_modules", ".env", ".git", "NOTES.md", "BLOCKED.md", "recipes"))
+        "vendor", "node_modules", ".env", ".git", "NOTES.md", "BLOCKED.md", "recipes",
+        ".commandcode"))  # learned preferences of the agent that built the reference
     later = set(MODULES[index + 1:])
     files = [ROOT / "recipes" / "stack.recipe"] + [
         f for kind in LEVELS[level] for f in sorted((ROOT / "recipes" / kind).rglob("*.recipe"))
