@@ -1,0 +1,11 @@
+recipe: attachments
+uses: posts, api.attachments
+
+features:
+  - an author can attach files to their post and delete them
+  - anyone can list and download the files of a post
+
+rules:
+  - the file type is detected from the content, not from the file name or the sent type
+  - files are not directly reachable from the public web folder, only through the API
+  - deleting a post deletes its attachments and their files
